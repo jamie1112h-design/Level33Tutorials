@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PrecisionSteps free-trial v1_1_0: navigation only: a QuVive and Your QuVive Plan bar at top left and a footer row with All Instruments, Your QuVive Plan and QuVive Home (all three languages). Nothing else changed. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -164,9 +165,16 @@ input[type="range"]:hover::-webkit-slider-thumb { transform:scale(1.15); }
   .upsell-card, .complete-card { padding:2rem 1.4rem; }
   .lang-toggle { top:0.7rem; right:0.7rem; }
 }
+.qv-nav{position:fixed;top:1.1rem;left:1.2rem;z-index:100;display:flex;align-items:center;gap:0.7rem;border:1px solid rgba(155,120,65,0.3);border-radius:2px;background:rgba(245,240,232,0.92);backdrop-filter:blur(6px);padding:0.4rem 0.9rem;font-family:'Crimson Pro',serif;font-size:1.05rem;}
+.qv-nav a,.qv-footer a{color:var(--gold-deeper);text-decoration:none;}
+.qv-nav a:hover,.qv-footer a:hover{text-decoration:underline;text-underline-offset:4px;}
+.qv-nav .qv-name{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:0.12em;}
+.qv-sep{color:rgba(154,122,69,0.6);margin:0 0.6rem;}
+.qv-footer{position:relative;z-index:1;margin-top:1.6rem;text-align:center;font-family:'Crimson Pro',serif;font-size:1.1rem;font-weight:600;}
 </style>
 </head>
 <body>
+<div class="qv-nav"><a class="qv-name" href="https://quvive.com" data-exit>QuVive</a><span class="qv-sep">&middot;</span><a href="https://quvive.com/plans.html" data-exit data-i18n="navPlan">Your QuVive Plan</a></div>
 
 <div class="lang-toggle">
   <button class="lang-btn active" data-lang="en">EN</button>
@@ -195,6 +203,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform:scale(1.15); }
   </p>
 </div>
 
+<footer class="qv-footer"><a href="https://quvive.com/instruments.html" data-exit>&larr; <span data-i18n="navInstruments">All Instruments</span></a><span class="qv-sep">&middot;</span><a href="https://quvive.com/plans.html" data-exit data-i18n="navPlan">Your QuVive Plan</a><span class="qv-sep">&middot;</span><a href="https://quvive.com" data-exit data-i18n="navHome">QuVive Home</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -204,6 +213,7 @@ const STRINGS = {
   en: {
     htmlLang: 'en',
     brandTitle: 'PrecisionSteps Tutorials',
+    navPlan:'Your QuVive Plan', navHome:'QuVive Home', navInstruments:'All Instruments', leaveConfirm:'Your lesson is not finished. Leave anyway?', 
     entryHeading: 'Try 2 Free Lessons',
     trialBadge: '2 Free Lessons \u2013 No Credit Card Needed',
     emailLabel: 'Your Email Address',
@@ -222,6 +232,7 @@ const STRINGS = {
   fr: {
     htmlLang: 'fr',
     brandTitle: 'Tutoriels PrecisionSteps',
+    navPlan:'Votre plan QuVive', navHome:'Accueil QuVive', navInstruments:'Tous les instruments', leaveConfirm:'Votre le\u00e7on n\u2019est pas termin\u00e9e. Quitter quand m\u00eame?', 
     entryHeading: 'Essayez 2 le\u00e7ons gratuites',
     trialBadge: '2 le\u00e7ons gratuites \u2013 Sans carte de cr\u00e9dit',
     emailLabel: 'Votre adresse courriel',
@@ -240,6 +251,7 @@ const STRINGS = {
   es: {
     htmlLang: 'es',
     brandTitle: 'Tutoriales PrecisionSteps',
+    navPlan:'Su plan QuVive', navHome:'Inicio de QuVive', navInstruments:'Todos los instrumentos', leaveConfirm:'Su lecci\u00f3n no ha terminado. \u00bfSalir de todos modos?', 
     entryHeading: 'Pruebe 2 lecciones gratis',
     trialBadge: '2 lecciones gratis \u2013 Sin tarjeta de cr\u00e9dito',
     emailLabel: 'Su direcci\u00f3n de correo electr\u00f3nico',
